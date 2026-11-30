@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.db
+*.sqlite
+.env
+reports/
+*.csv
+!sample_meter_readings.csv
