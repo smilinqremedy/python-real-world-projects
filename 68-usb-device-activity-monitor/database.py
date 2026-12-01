@@ -24,7 +24,7 @@ def init_db(db_path=None):
             serial_number TEXT UNIQUE NOT NULL,
             vendor_name TEXT NOT NULL,
             product_name TEXT NOT NULL,
-            vendor_id TEXT NOT NULL, -- e.g. "0951"
+            vendor_id TEXT NOT NULL, -- e.g. '0951'
             product_id TEXT NOT NULL, -- e.g. '1666'
             approved_by TEXT NOT NULL,
             approved_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
