@@ -1,5 +1,5 @@
 """
-Command-Line Interface for USB Device Activity Monitoring & Audit System.
+Command-Line Interface for USB Device Activity Monitoring & Audit System
 """
 import sys
 from usb_monitor import USBMonitorService
