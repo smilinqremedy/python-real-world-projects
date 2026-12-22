@@ -1,0 +1,12 @@
+[project]
+name = "webhook-delivery-engine"
+version = "1.0.0"
+description = "Reliable outbound webhook delivery engine with HMAC signing, SSRF protection, retries, circuit breaker, DLQ, REST API, and CLI."
+readme = "README.md"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v --strict-markers"

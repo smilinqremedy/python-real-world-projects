@@ -1,0 +1,3 @@
+# Runtime has zero third-party dependencies (Python 3.10+ standard library only).
+# Automated testing & development:
+pytest>=8.0.0
