@@ -67,7 +67,13 @@ def validate_payload(payload: Any, *, max_bytes: int) -> tuple[dict[str, Any], s
     if not isinstance(payload, dict):
         raise ValidationError("payload must be a JSON object")
     try:
-        serialized = json.dumps(payload, separators=(",", ":"), sort_keys=True, ensure_ascii=False)
+        serialized = json.dumps(
+            payload,
+            separators=(",", ":"),
+            sort_keys=True,
+            ensure_ascii=False,
+            allow_nan=False,
+        )
     except (TypeError, ValueError) as exc:
         raise ValidationError(f"payload is not JSON-serializable: {exc}") from exc
 

@@ -520,10 +520,14 @@ class WebhookRepository:
 
     def transition_circuit_half_open(
         self, endpoint_id: str, *, now: datetime | None = None
-    ) -> None:
+    ) -> bool:
+        """Atomically transition an endpoint circuit from OPEN to HALF_OPEN.
+
+        Returns True only for the caller that won the transition (ensures a single probe).
+        """
         now_iso = to_iso(now or utc_now())
         with self.db.transaction(immediate=True) as conn:
-            conn.execute(
+            cursor = conn.execute(
                 """
                 UPDATE endpoints
                 SET circuit_state = 'half_open',
@@ -532,6 +536,7 @@ class WebhookRepository:
                 """,
                 (now_iso, endpoint_id),
             )
+            return cursor.rowcount == 1
 
     def record_attempt_outcome(
         self,

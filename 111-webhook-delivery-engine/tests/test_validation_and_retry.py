@@ -56,6 +56,12 @@ def test_payload_and_idempotency_validation() -> None:
     with pytest.raises(ValidationError):
         validate_payload(["not", "a", "dict"], max_bytes=1024)
 
+    with pytest.raises(ValidationError):
+        validate_payload({"value": float("nan")}, max_bytes=1024)
+
+    with pytest.raises(ValidationError):
+        validate_payload({"value": float("inf")}, max_bytes=1024)
+
     assert validate_idempotency_key("idem_key:123") == "idem_key:123"
     assert validate_idempotency_key("   ") is None
     with pytest.raises(ValidationError):

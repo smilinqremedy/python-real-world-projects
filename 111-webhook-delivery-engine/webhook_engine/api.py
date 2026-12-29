@@ -26,6 +26,7 @@ from .worker import DeliveryWorkerPool
 
 logger = logging.getLogger(__name__)
 
+_CORRELATION_ID_RE = re.compile(r"^[A-Za-z0-9._:/-]{1,128}$")
 _ENDPOINT_ITEM_RE = re.compile(r"^/api/v1/endpoints/([A-Za-z0-9_-]+)$")
 _ENDPOINT_ROTATE_RE = re.compile(r"^/api/v1/endpoints/([A-Za-z0-9_-]+)/rotate-secret$")
 _EVENT_ITEM_RE = re.compile(r"^/api/v1/events/([A-Za-z0-9_-]+)$")
@@ -191,7 +192,7 @@ class WebhookRequestHandler(BaseHTTPRequestHandler):
 
     def _dispatch(self, method: str) -> None:
         raw_cid = self.headers.get("X-Correlation-ID", "").strip()
-        cid = raw_cid if raw_cid and len(raw_cid) <= 128 else f"req_{uuid.uuid4().hex}"
+        cid = raw_cid if _CORRELATION_ID_RE.match(raw_cid) else f"req_{uuid.uuid4().hex}"
         token = correlation_id_var.set(cid)
 
         parsed = urlsplit(self.path)

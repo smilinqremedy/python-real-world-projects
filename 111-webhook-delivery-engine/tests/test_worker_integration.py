@@ -183,3 +183,40 @@ def test_dlq_replay_redelivers_successfully(
     dlv, attempts = service.get_delivery(dlvs[0].id)
     assert dlv.status == DeliveryStatus.SUCCEEDED
     assert len(attempts) == 2
+
+
+def test_safe_http_transport_pins_resolved_ip(webhook_receiver) -> None:
+    from unittest.mock import patch
+
+    from webhook_engine.transport import SafeHttpTransport
+
+    base_url, state = webhook_receiver
+    port = int(base_url.rsplit(":", 1)[1])
+    transport = SafeHttpTransport(allow_http=True, allow_private_urls=True)
+
+    captured_addr: list[tuple[str, int]] = []
+    import socket
+
+    real_create_conn = socket.create_connection
+
+    def spy_create_conn(address, *args, **kwargs):
+        captured_addr.append(address)
+        return real_create_conn(address, *args, **kwargs)
+
+    with (
+        patch(
+            "webhook_engine.transport.resolve_and_validate_url",
+            return_value=(f"http://rebind.example.test:{port}/pinned", ["127.0.0.1"]),
+        ),
+        patch("webhook_engine.transport.socket.create_connection", side_effect=spy_create_conn),
+    ):
+        result = transport.post(
+            f"http://rebind.example.test:{port}/pinned",
+            b'{"ok":true}',
+            {},
+            timeout=3.0,
+        )
+
+    assert result.status_code == 200
+    assert captured_addr == [("127.0.0.1", port)]
+    assert state.requests[-1]["headers"]["host"] == f"rebind.example.test:{port}"

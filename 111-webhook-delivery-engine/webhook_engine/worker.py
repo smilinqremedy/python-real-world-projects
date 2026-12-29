@@ -178,8 +178,21 @@ class DeliveryWorkerPool:
                         },
                     )
                     return
-                # Cooldown expired: allow a half-open probe
-                self.repo.transition_circuit_half_open(endpoint.id, now=current)
+                # Cooldown expired: allow only the single worker that wins the atomic transition to probe
+                won_probe = self.repo.transition_circuit_half_open(endpoint.id, now=current)
+                if not won_probe:
+                    retry_at = current + timedelta(seconds=5.0)
+                    self.repo.defer_delivery(
+                        delivery.id,
+                        next_attempt_at=retry_at,
+                        reason="Deferred: endpoint circuit breaker probe already in progress",
+                        now=current,
+                    )
+                    logger.info(
+                        "Deferred delivery while half-open circuit probe is in progress",
+                        extra={"endpoint_id": endpoint.id, "delivery_id": delivery.id},
+                    )
+                    return
                 logger.info(
                     "Circuit breaker transitioned to HALF_OPEN for probe",
                     extra={"endpoint_id": endpoint.id, "delivery_id": delivery.id},

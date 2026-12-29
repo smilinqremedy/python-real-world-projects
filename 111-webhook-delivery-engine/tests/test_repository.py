@@ -57,3 +57,19 @@ def test_metrics_counts_and_disabled_endpoint_not_claimed(
     assert metrics["endpoints"]["disabled"] == 1
     assert metrics["events_total"] == 1
     assert metrics["deliveries"]["pending"] == 1
+
+
+def test_transition_circuit_half_open_is_single_winner(
+    service: WebhookService, repo: WebhookRepository
+) -> None:
+    ep = service.create_endpoint(url="http://127.0.0.1:9001/hook", event_types=["*"])
+    t0 = utc_now()
+    # Force endpoint into OPEN state
+    with repo.db.transaction(immediate=True) as conn:
+        conn.execute(
+            "UPDATE endpoints SET circuit_state = 'open', circuit_opened_at = ? WHERE id = ?",
+            (t0.isoformat(), ep.id),
+        )
+
+    assert repo.transition_circuit_half_open(ep.id, now=t0) is True
+    assert repo.transition_circuit_half_open(ep.id, now=t0) is False

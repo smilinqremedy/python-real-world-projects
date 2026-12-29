@@ -91,6 +91,8 @@ def verify_signature(
         key = key.strip()
         val = val.strip()
         if key == "t":
+            if timestamp is not None:
+                return False
             try:
                 timestamp = int(val)
             except ValueError:
@@ -120,7 +122,8 @@ def _is_disallowed_ip(ip_obj: ipaddress.IPv4Address | ipaddress.IPv6Address) -> 
     if isinstance(ip_obj, ipaddress.IPv6Address) and ip_obj.ipv4_mapped is not None:
         ip_obj = ip_obj.ipv4_mapped
     return (
-        ip_obj.is_private
+        not ip_obj.is_global
+        or ip_obj.is_private
         or ip_obj.is_loopback
         or ip_obj.is_link_local
         or ip_obj.is_multicast

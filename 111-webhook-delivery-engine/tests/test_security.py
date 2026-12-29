@@ -38,6 +38,8 @@ def test_signature_roundtrip_and_tamper_detection() -> None:
     # Malformed headers fail cleanly
     assert not verify_signature("invalid", payload, secret, now=ts)
     assert not verify_signature("t=notanint,v1=abc", payload, secret, now=ts)
+    # Duplicate timestamp rejected
+    assert not verify_signature(f"t={ts},{header}", payload, secret, now=ts)
 
 
 def test_dual_secret_rotation_signature_header() -> None:
@@ -58,6 +60,7 @@ def test_dual_secret_rotation_signature_header() -> None:
         "https://localhost/hook",
         "https://127.0.0.1/hook",
         "https://10.0.0.1/internal",
+        "https://100.64.0.1/cgnat",
         "https://172.16.0.5/internal",
         "https://192.168.1.10/router",
         "https://169.254.169.254/latest/meta-data/",
