@@ -2,9 +2,9 @@
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Projects](https://img.shields.io/badge/Projects-60%20Complete-brightgreen.svg)](#portfolio-projects)
+[![Projects](https://img.shields.io/badge/Projects-80%20Complete-brightgreen.svg)](#portfolio-projects)
 
-A curated collection of **25 production-grade, modular real-world applications** built in Python. Each project addresses a distinct operational, financial, logistics, or data management challenge using standard library tools (`sqlite3`, `json`, `datetime`, `unittest`) with clean architectural separation between presentation (CLI), business logic (service layer), and persistent data access.
+A curated collection of **80 production-grade, modular real-world applications** built in Python. Each project addresses a distinct operational, financial, logistics, cybersecurity, machine learning, AI, or backend engineering challenge with clean architectural separation between presentation (CLI, API, or Streamlit UI), business logic (service layer), and persistent data access.
 
 ---
 
@@ -14,7 +14,7 @@ Every project in this repository adheres to consistent software engineering stan
 1. **Separation of Concerns**: Presentation (CLI interactive menus), business logic / analytics service layer, and data storage are strictly isolated.
 2. **Defensive Programming**: Comprehensive input validation, boundary checking, and custom error handling across all user operations.
 3. **Data Integrity & Immutability**: Relational integrity enforced via SQLite foreign key constraints, check constraints, and historical snapshotting for financial calculations.
-4. **Standard Library Only**: High portability with zero third-party pip dependencies required.
+4. **Standard-Library Core with Targeted Dependencies**: Core operational projects (and select backend engines like Project 111) run with zero third-party runtime dependencies, while specialized web, security, ML, and AI projects document their dependencies in per-project `requirements.txt` files.
 5. **Independent Testability**: Each project contains a dedicated `unittest` test suite covering business rules, edge cases, and data persistence.
 
 ---
@@ -93,6 +93,16 @@ Every project in this repository adheres to consistent software engineering stan
 | **98** | [AI-Powered News Article Summarization System](98-news-article-summarization/) | `98-news-article-summarization/` | TextRank, NER & ROUGE Evaluation | NLP & Automated Summarization | :white_check_mark: Complete |
 | **99** | [AI-Based Financial Fraud Detection System](99-ai-financial-fraud-detection/) | `99-ai-financial-fraud-detection/` | Isolation Forest, Weighted Classifier & PR-AUC | Financial Cybersecurity & Anomaly Detection | :white_check_mark: Complete |
 | **100** | [AI-Powered Personal Learning Assistant](100-ai-personal-learning-assistant/) | `100-ai-personal-learning-assistant/` | SQLite, NLP & Grounded Quiz Generation | EdTech & Personalized Learning | :white_check_mark: Complete |
+| **102** | [Smart Energy Consumption Optimization System](102-smart-energy-optimization/) | `102-smart-energy-optimization/` | Pandas, Scikit-learn & Streamlit | Energy Analytics & Time-Series Forecasting | :white_check_mark: Complete |
+| **103** | [AI-Powered Traffic Flow Prediction System](103-traffic-flow-prediction/) | `103-traffic-flow-prediction/` | Pandas, XGBoost & Streamlit | Transportation & Time-Series Forecasting | :white_check_mark: Complete |
+| **104** | [AI-Powered Multilingual Text Translation Assistant](104-multilingual-translation-assistant/) | `104-multilingual-translation-assistant/` | FastAPI, Transformers, SQLite & Streamlit | NLP & Multilingual Translation | :white_check_mark: Complete |
+| **105** | [AI-Powered Software Code Quality Analyzer](105-code-quality-analyzer/) | `105-code-quality-analyzer/` | Python AST, FastAPI & Streamlit | Developer Tooling & Static Analysis | :white_check_mark: Complete |
+| **106** | [AI-Powered Image Caption Generator](106-image-caption-generator/) | `106-image-caption-generator/` | PyTorch, Transformers, Pillow & Streamlit | Computer Vision & Image Captioning | :white_check_mark: Complete |
+| **107** | [AI-Powered Customer Support Quality Analyzer](107-customer-support-quality-analyzer/) | `107-customer-support-quality-analyzer/` | Pandas, spaCy, Scikit-learn & Streamlit | NLP & Support Operations Analytics | :white_check_mark: Complete |
+| **108** | [Intelligent Spaced-Repetition Learning System](108-spaced-repetition-learning-system/) | `108-spaced-repetition-learning-system/` | SQLite, FastAPI & Streamlit | EdTech & Adaptive Scheduling | :white_check_mark: Complete |
+| **109** | [AI-Powered Website Accessibility Auditor](109-website-accessibility-auditor/) | `109-website-accessibility-auditor/` | BeautifulSoup, Playwright, FastAPI & Streamlit | Web Accessibility & WCAG Compliance | :white_check_mark: Complete |
+| **110** | [AI-Powered Duplicate Document Detection System](110-duplicate-document-detection/) | `110-duplicate-document-detection/` | SHA-256, TF-IDF, PyMuPDF & SQLite | Document Deduplication & NLP | :white_check_mark: Complete |
+| **111** | [Reliable Outbound Webhook Delivery Engine](111-webhook-delivery-engine/) | `111-webhook-delivery-engine/` | Python Stdlib & SQLite | Backend Infrastructure & Event Delivery | :white_check_mark: Complete |
 
 ---
 
@@ -109,4 +119,10 @@ To run the automated test suite for any project:
 
 ```bash
 python3 -m unittest discover -s . -p "test_*.py"
+```
+
+Projects with a `pyproject.toml` or `pytest` test suite (such as `111-webhook-delivery-engine`) can be tested with:
+
+```bash
+pytest
 ```
